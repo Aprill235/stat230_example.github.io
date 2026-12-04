@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Alex Morgan’s sample data science portfolio, featuring five project case studies.">
+<title>Alex Morgan — Data Scientist</title>
+<style>
+:root{color-scheme:dark;--bg:#10111b;--panel:#151722;--line:#2b2d40;--ink:#f4f1ff;--muted:#b4b3ca;--mint:#9ef5ce;--violet:#b5a2f9;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--mono)}[hidden]{display:none!important}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}a:focus-visible,button:focus-visible,h1:focus-visible{outline:2px solid var(--mint);outline-offset:5px}.wrap{width:min(1120px,calc(100% - 96px));margin-inline:auto}
+header{position:sticky;top:0;z-index:3;background:#10111bf5;border-bottom:1px solid var(--line)}nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:bold;letter-spacing:-.04em;white-space:nowrap}.prompt,.accent{color:var(--mint)}.tabs{display:flex;gap:32px;align-items:center;font-size:13px;color:var(--muted)}.tabs>a,.project-toggle{display:flex;min-height:44px;align-items:center;gap:8px}.tabs a:hover,.project-toggle:hover,.tabs [aria-current=page]{color:var(--mint)}.project-toggle{border:0;background:none;padding:0;cursor:pointer}.dropdown{position:relative}.menu{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:280px;padding:7px;background:#1b1d2b;border:1px solid #404259;border-radius:10px;box-shadow:0 16px 36px #0006}.menu a{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:5px}.menu a:hover,.menu a:focus-visible{background:#26283b}.menu span,.chevron{color:var(--violet)}
+.hero{display:grid;grid-template-columns:1.18fr 1fr;gap:64px;align-items:center;padding-block:88px 82px}.eyebrow{display:flex;gap:12px;align-items:center;color:var(--mint);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:bold;margin:0 0 21px}.eyebrow:before{content:"";width:22px;height:1px;background:currentColor}h1{font-size:clamp(48px,7vw,100px);letter-spacing:-.095em;line-height:.98;margin:0 0 25px}.hero h1 span{display:block;color:var(--violet)}.intro{color:var(--muted);max-width:47ch;margin:0 0 29px}.button{display:inline-flex;align-items:center;gap:20px;color:#111b19;background:var(--mint);padding:11px 16px;border-radius:5px;font-size:13px;font-weight:bold}.button:hover{background:#c9ffe6}.terminal{background:var(--panel);border:1px solid #33354a;border-radius:12px;overflow:hidden;box-shadow:0 24px 80px #0004}.terminal-top{display:flex;align-items:center;gap:13px;border-bottom:1px solid var(--line);padding:14px 16px;color:var(--muted);font-size:11px}.lights{display:flex;gap:5px}.lights i{width:7px;height:7px;border-radius:50%;background:#7865ae}.lights i:nth-child(2){background:#a38ecb}.lights i:nth-child(3){background:#86d4b6}.terminal-body{padding:18px 16px 14px}.command{font-size:11px;color:var(--muted);margin:0 0 12px}.plot{width:100%;height:auto;display:block}.legend{display:flex;flex-wrap:wrap;gap:8px 16px;padding-top:10px;color:var(--muted);font-size:10px}.legend b{color:var(--mint)}.legend span:nth-child(2) b{color:var(--violet)}
+.work{border-top:1px solid var(--line);padding-block:27px 44px;scroll-margin-top:85px}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:13px}.section-head h2{font-size:22px;letter-spacing:-.06em;margin:0}.section-head small{color:var(--muted);font-size:11px}.projects{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.card{display:flex;flex-direction:column;gap:9px;border:1px solid var(--line);border-radius:7px;background:var(--panel);padding:13px 11px;font-size:12px;line-height:1.4}.card:hover{border-color:var(--violet)}.card small{color:var(--violet);font-size:10px}.card b{display:flex;justify-content:space-between;gap:5px}.card b span{color:var(--mint)}
+footer{border-top:1px solid var(--line)}.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:21px;color:var(--muted);font-size:12px}.foot a{color:var(--ink);min-height:44px;display:inline-flex;align-items:center;gap:7px}.foot a:hover{color:var(--mint)}.social{display:flex;gap:20px;flex-wrap:wrap}.page{max-width:750px;min-height:60vh;padding-block:72px}.page h1{font-size:clamp(40px,7vw,72px);line-height:1.06}.page p{color:var(--muted);max-width:65ch}.page h2{margin:28px 0 6px;font-size:17px;color:var(--violet)}.back{display:inline-block;margin-top:22px;color:var(--mint)}
+@media(max-width:920px){.wrap{width:calc(100% - 56px)}.hero{gap:26px;padding-block:66px}.projects{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.wrap{width:calc(100% - 36px)}nav{min-height:64px}.tabs{gap:13px;font-size:12px}.brand{font-size:13px}.hero{grid-template-columns:1fr;gap:34px;padding-block:46px 36px}.terminal{max-width:470px}.projects{grid-template-columns:repeat(2,1fr)}.foot{align-items:flex-start;flex-direction:column;gap:1px}.menu{left:auto;right:-49px;transform:none;width:min(280px,calc(100vw - 36px))}.page{padding-block:48px}}
+@media(max-width:365px){.wrap{width:calc(100% - 24px)}.tabs{gap:9px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main navigation">
+<a class="brand" href="#home"><span class="prompt" aria-hidden="true">&gt;_</span> alex.morgan</a>
+<div class="tabs">
+<a id="home-link" href="#home" aria-current="page">Home</a>
+<div class="dropdown" id="dropdown">
+<button type="button" class="project-toggle" aria-controls="project-menu" aria-expanded="false">Projects <span class="chevron" aria-hidden="true">⌄</span></button>
+<div class="menu" id="project-menu" hidden>
+<a href="#demand-forecast">Demand forecasting <span aria-hidden="true">↗</span></a>
+<a href="#churn">Churn prediction <span aria-hidden="true">↗</span></a>
+<a href="#experiments">Experiment analysis <span aria-hidden="true">↗</span></a>
+<a href="#search">Semantic search <span aria-hidden="true">↗</span></a>
+<a href="#quality">Data quality monitor <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+<a id="about-link" href="#about">About</a>
+</div></nav></header>
+<main class="wrap">
+<div id="home">
+<section class="hero" aria-labelledby="hero-title">
+<div><p class="eyebrow">Data scientist</p>
+<h1 id="hero-title" tabindex="-1">Alex <span>Morgan.</span></h1>
+<p class="intro">I turn messy data into answers people can act on. My work spans forecasting, experimentation, and machine learning, with an emphasis on making results easy to explain and use.</p>
+<a class="button" href="#selected-work">Explore projects <span aria-hidden="true">↓</span></a></div>
+<div class="terminal">
+<div class="terminal-top"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span> forecast.ipynb</div>
+<div class="terminal-body"><p class="command"><span class="prompt">&gt;&gt;&gt;</span> plot_forecast(demo_data)</p>
+<canvas class="plot" id="plot" width="760" height="410" role="img" aria-label="Illustrative demand forecast. Observed demand rises with fluctuations and a dashed prediction continues upward."></canvas>
+<div class="legend"><span><b>●</b> Observed</span><span><b>╍</b> Forecast</span><span>Illustrative data</span></div>
+</div></div>
+</section>
+<section class="work" id="selected-work" aria-labelledby="work-title">
+<div class="section-head"><h2 id="work-title" tabindex="-1">Selected projects</h2><small>Sample case studies</small></div>
+<div class="projects">
+<a class="card" href="#demand-forecast"><small>Time series</small><b>Demand forecasting <span aria-hidden="true">↗</span></b></a>
+<a class="card" href="#churn"><small>Classification</small><b>Churn prediction <span aria-hidden="true">↗</span></b></a>
+<a class="card" href="#experiments"><small>Statistics</small><b>Experiment analysis <span aria-hidden="true">↗</span></b></a>
+<a class="card" href="#search"><small>NLP</small><b>Semantic search <span aria-hidden="true">↗</span></b></a>
+<a class="card" href="#quality"><small>Data engineering</small><b>Data quality monitor <span aria-hidden="true">↗</span></b></a>
+</div></section>
+</div>
+<article class="page" id="subpage" hidden aria-labelledby="page-title">
+<p class="eyebrow" id="page-label"></p><h1 id="page-title" tabindex="-1"></h1>
+<p id="page-intro"></p><h2 id="page-heading"></h2><p id="page-detail"></p>
+<a class="back" href="#selected-work">← All projects</a>
+</article>
+</main>
+<footer><div class="foot wrap"><span>Get in touch</span><div class="social">
+<!-- Replace these generic destinations with your own profile URLs. -->
+<a href="https://www.linkedin.com/">LinkedIn <span aria-hidden="true">↗</span></a>
+<a href="https://github.com/">GitHub <span aria-hidden="true">↗</span></a>
+<a href="./index.html" download="index.html">Download HTML <span aria-hidden="true">↓</span></a>
+</div></div></footer>
+<script>
+const pages = {
+  about: ["About", "Alex Morgan", "I’m a data scientist interested in how teams make decisions when the evidence is incomplete. I work across data exploration, statistical modeling, and communication.", "How I work", "I start with the decision someone needs to make, establish a simple baseline, and document what would change my recommendation. This portfolio uses a fictional biography and illustrative case studies."],
+  "demand-forecast": ["Time series", "Demand forecasting", "Forecast weekly demand so an inventory team can plan replenishment for the next month.", "Approach", "Compare a seasonal naïve baseline with a model that uses lagged demand and calendar features. Use rolling backtests to measure error by forecast horizon and show uncertainty around each estimate."],
+  churn: ["Classification", "Churn prediction", "Help a retention team decide which accounts to contact before their next renewal.", "Approach", "Build features from activity available before the scoring date. Compare logistic regression and gradient boosting on a later renewal cohort, then evaluate precision at the number of accounts the team can contact."],
+  experiments: ["Statistics", "Experiment analysis", "Estimate whether a redesigned onboarding flow improves activation within seven days.", "Approach", "Define the activation event before viewing results. Check assignment balance and report the absolute change with a confidence interval. Review support contacts as a guardrail."],
+  search: ["NLP", "Semantic search", "Help a support team find relevant passages in a product knowledge base.", "Approach", "Index document passages using text embeddings and compare retrieval with a keyword baseline. Evaluate both methods on labeled queries that include paraphrases and exact product names."],
+  quality: ["Data engineering", "Data quality monitor", "Catch unreliable source data before it reaches weekly reporting.", "Approach", "Check freshness, null rates, and key uniqueness on ingestion. Group failed checks by source and include an owner and affected reports in each alert."]
+};
+
+const dropdown = document.querySelector("#dropdown");
+const toggle = dropdown.querySelector("button");
+const menu = document.querySelector("#project-menu");
+let pinned = false;
+function setMenu(open) {
+  toggle.setAttribute("aria-expanded", String(open));
+  menu.hidden = !open;
+}
+function closeMenu() {
+  pinned = false;
+  setMenu(false);
+}
+dropdown.addEventListener("pointerenter", event => {
+  if (event.pointerType === "mouse") setMenu(true);
+});
+dropdown.addEventListener("pointerleave", event => {
+  if (event.pointerType === "mouse" && !pinned && !menu.contains(document.activeElement)) setMenu(false);
+});
+toggle.addEventListener("click", () => {
+  pinned = !pinned;
+  setMenu(pinned);
+});
+dropdown.addEventListener("focusout", event => {
+  if (!dropdown.contains(event.relatedTarget)) closeMenu();
+});
+menu.addEventListener("click", event => {
+  if (event.target.closest("a")) closeMenu();
+});
+document.addEventListener("pointerdown", event => {
+  if (!dropdown.contains(event.target)) closeMenu();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !menu.hidden) {
+    if (dropdown.contains(document.activeElement)) toggle.focus();
+    closeMenu();
+  }
+});
+
+function render(navigate = false) {
+  const route = location.hash.slice(1);
+  const page = Object.hasOwn(pages, route) ? pages[route] : null;
+  document.querySelector("#home").hidden = Boolean(page);
+  document.querySelector("#subpage").hidden = !page;
+  document.querySelector("#home-link").toggleAttribute("aria-current", !page);
+  if (!page) document.querySelector("#home-link").setAttribute("aria-current", "page");
+  document.querySelector("#about-link").removeAttribute("aria-current");
+  if (route === "about") document.querySelector("#about-link").setAttribute("aria-current", "page");
+  menu.querySelectorAll("a").forEach(link => {
+    if (link.hash === location.hash) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  if (page) {
+    ["page-label", "page-title", "page-intro", "page-heading", "page-detail"].forEach((id, index) => {
+      document.getElementById(id).textContent = page[index];
+    });
+  }
+  document.title = page ? page[1] + " — Data Science Portfolio" : "Alex Morgan — Data Scientist";
+  closeMenu();
+  if (route === "selected-work") {
+    document.querySelector("#selected-work").scrollIntoView();
+    if (navigate) document.querySelector("#work-title").focus({preventScroll:true});
+  } else if (navigate) {
+    window.scrollTo(0, 0);
+    document.querySelector(page ? "#page-title" : "#hero-title").focus({preventScroll:true});
+  }
+}
+window.addEventListener("hashchange", () => render(true));
+render();
+
+const plot = document.querySelector("#plot").getContext("2d");
+plot.scale(2, 2);
+plot.font = "10px monospace";
+for (const [label, y] of [[80, 22], [60, 67], [40, 112], [20, 157]]) {
+  plot.fillStyle = "#a2a1bb";
+  plot.fillText(label, 3, y + 4);
+  plot.strokeStyle = "#34364a";
+  plot.beginPath();
+  plot.moveTo(29, y);
+  plot.lineTo(368, y);
+  plot.stroke();
+}
+for (const [label, x] of [["JAN", 29], ["FEB", 107], ["MAR", 183], ["APR", 259], ["MAY", 338]]) {
+  plot.fillText(label, x, 178);
+}
+const observed = [[29,142],[51,126],[73,134],[95,110],[117,114],[139,88],[161,98],[183,68],[205,77],[227,51],[249,57]];
+const forecast = [[249,57],[272,48],[295,50],[318,34],[341,39],[365,22]];
+function series(points, color, dash) {
+  plot.beginPath();
+  plot.strokeStyle = color;
+  plot.lineWidth = 2;
+  plot.lineJoin = "round";
+  plot.setLineDash(dash);
+  points.forEach(([x, y], index) => index ? plot.lineTo(x, y) : plot.moveTo(x, y));
+  plot.stroke();
+}
+plot.fillStyle = "#b5a2f926";
+plot.beginPath();
+plot.moveTo(249, 57);
+plot.lineTo(365, 3);
+plot.lineTo(365, 52);
+plot.closePath();
+plot.fill();
+series(observed, "#9ef5ce", []);
+series(forecast, "#b5a2f9", [5, 5]);
+</script>
+</body>
+</html>
